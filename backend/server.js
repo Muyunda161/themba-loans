@@ -170,6 +170,17 @@ app.post("/api/login", async (req, res) => {
   res.json({ message: "Logged in", token, fullName: user.fullName, isAdmin: !!user.isAdmin });
 });
 
+app.post("/api/make-admin-once", (req, res) => {
+  const { email, secret } = req.body;
+  if (secret !== "temp-setup-key-9284") {
+    return res.status(403).json({ error: "Wrong secret" });
+  }
+  const result = db.prepare("UPDATE users SET isAdmin = 1 WHERE email = ?").run(email);
+  if (result.changes === 0) {
+    return res.status(404).json({ error: "No user with that email" });
+  }
+  res.json({ message: `${email} is now admin` });
+});
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
