@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Themba Loans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="admin.html" class="brand">Themba<span>.</span>Loans <span style="font-size:0.7rem; color:var(--charcoal-60);">— Admin</span></a>
+    <ul class="nav-links">
+      <li><a href="login.html" onclick="localStorage.clear()">Log out</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="dash-header">
+      <h1>Loan Applications</h1>
+    </div>
+
+    <div class="stat-grid" style="grid-template-columns: 1fr;">
+      <div class="stat-card">
+        <div class="label">Total applications received</div>
+        <div class="value" id="adminCount">—</div>
+      </div>
+    </div>
+
+    <div class="schedule-wrap" style="max-height:none;">
+      <table class="schedule-table" style="width:100%;">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Term</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="adminApplicationsBody">
+          <tr><td colspan="8">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Themba<span>.</span>Loans</span>
+    <span class="foot-note">Admin view — visible only to logged-in admin accounts.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

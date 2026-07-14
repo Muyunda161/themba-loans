@@ -57,9 +57,9 @@ function wireCalculator(prefix) {
 
     if (scheduleBody) {
       const rows = buildSchedule(principal, annualRate, months);
-      scheduleBody.innerHTML = rows.map(r =>
-        `<tr><td>${r.month}</td><td>${fmt(r.payment)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.principalPaid)}</td><td>${fmt(r.balance)}</td></tr>`
-      ).join("");
+      scheduleBody.innerHTML = rows.map(r => `
+          <tr><td>${r.month}</td><td>${fmt(r.payment)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.principalPaid)}</td><td>${fmt(r.balance)}</td></tr>
+        `).join("");
     }
   }
 
@@ -200,7 +200,13 @@ if (loginFormEl) {
 
       localStorage.setItem("thembaToken", result.token);
       localStorage.setItem("thembaName", result.fullName);
-      window.location.href = "dashboard.html";
+      localStorage.setItem("thembaIsAdmin", result.isAdmin ? "true" : "false");
+
+      if (result.isAdmin) {
+        window.location.href = "admin.html";
+      } else {
+        window.location.href = "dashboard.html";
+      }
     } catch (err) {
       console.error("Login failed:", err);
       showError("Couldn't reach the server. Make sure the backend is running.");
@@ -231,13 +237,51 @@ if (signupFormEl) {
         showError(result.error || "Something went wrong creating your account.");
         return;
       }
-
       localStorage.setItem("thembaToken", result.token);
       localStorage.setItem("thembaName", result.fullName);
+      localStorage.setItem("thembaIsAdmin", "false");
       window.location.href = "dashboard.html";
     } catch (err) {
-        console.error("Signup failed:", err);
+      console.error("Signup failed:", err);
       showError("Couldn't reach the server. Make sure the backend is running.");
     }
   });
+}
+
+// ---------- admin dashboard ----------
+const adminTableBody = document.getElementById("adminApplicationsBody");
+if (adminTableBody) {
+  const token = localStorage.getItem("thembaToken");
+  const isAdmin = localStorage.getItem("thembaIsAdmin") === "true";
+
+  if (!token || !isAdmin) {
+    window.location.href = "login.html";
+  } else {
+    fetch(`${API_URL}/api/admin/applications`, {
+      headers: { "Authorization": `Bearer ${token}` }
+    })
+      .then(res => {
+        if (!res.ok) throw new Error("Not authorized");
+        return res.json();
+      })
+      .then(applications => {
+        document.getElementById("adminCount").textContent = applications.length;
+        adminTableBody.innerHTML = applications.map(a => `
+          <tr>
+            <td>${a.id}</td>
+            <td>${a.fullName}</td>
+            <td>${a.email}</td>
+            <td>${a.phone}</td>
+            <td>${a.loanType}</td>
+            <td>${fmt(Number(a.loanAmount))}</td>
+            <td>${a.loanTerm} mo</td>
+            <td>${new Date(a.submittedAt).toLocaleDateString()}</td>
+          </tr>
+        `).join("");
+      })
+      .catch(err => {
+        console.error("Failed to load admin data:", err);
+        window.location.href = "login.html";
+      });
+  }
 }

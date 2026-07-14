@@ -11,8 +11,6 @@ const JWT_SECRET = process.env.JWT_SECRET || "themba-dev-secret-change-this-late
 app.use(cors());
 app.use(express.json());
 
-// ---------- validation helpers ----------
-// small reusable checks, used across multiple routes below
 function isValidEmail(email) {
   return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -22,6 +20,27 @@ function isNonEmptyString(value) {
 function isPositiveNumber(value) {
   const n = Number(value);
   return !isNaN(n) && n > 0;
+}
+
+// middleware: checks the request has a valid token AND that user is an admin
+function requireAdmin(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Missing or invalid authorization header." });
+  }
+
+  const token = authHeader.split(" ")[1];
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const user = db.prepare("SELECT * FROM users WHERE id = ?").get(decoded.userId);
+    if (!user || !user.isAdmin) {
+      return res.status(403).json({ error: "Admin access required." });
+    }
+    req.user = user;
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: "Invalid or expired token." });
+  }
 }
 
 app.get("/", (req, res) => {
@@ -83,9 +102,16 @@ app.post("/api/contact", (req, res) => {
   res.status(201).json({ message: "Message received", id: result.lastInsertRowid });
 });
 
-// ---------- view saved applications ----------
-app.get("/api/applications", (req, res) => {
-  const rows = db.prepare("SELECT * FROM applications ORDER BY id DESC").all();
+// ---------- admin-only: view all applications ----------
+app.get("/api/admin/applications", requireAdmin, (req, res) => {
+  const rows = db.
+  prepare("SELECT * FROM applications ORDER BY id DESC").all();
+  res.json(rows);
+});
+
+// ---------- admin-only: view all contact messages ----------
+app.get("/api/admin/messages", requireAdmin, (req, res) => {
+  const rows = db.prepare("SELECT * FROM messages ORDER BY id DESC").all();
   res.json(rows);
 });
 
@@ -119,7 +145,7 @@ app.post("/api/signup", async (req, res) => {
   const result = stmt.run(fullName, email, passwordHash, createdAt);
 
   const token = jwt.sign({ userId: result.lastInsertRowid }, JWT_SECRET, { expiresIn: "7d" });
-  res.status(201).json({ message: "Account created", token, fullName });
+  res.status(201).json({ message: "Account created", token, fullName, isAdmin: false });
 });
 
 // ---------- login ----------
@@ -141,7 +167,7 @@ app.post("/api/login", async (req, res) => {
   }
 
   const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "7d" });
-  res.json({ message: "Logged in", token, fullName: user.fullName });
+  res.json({ message: "Logged in", token, fullName: user.fullName, isAdmin: !!user.isAdmin });
 });
 
 app.listen(PORT, () => {

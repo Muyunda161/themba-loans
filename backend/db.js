@@ -38,4 +38,10 @@ db.exec(`
     createdAt TEXT
   )
 `);
+// add isAdmin column if it doesn't already exist (safe to run every startup)
+const userColumns = db.prepare("PRAGMA table_info(users)").all();
+const hasIsAdmin = userColumns.some(col => col.name === "isAdmin");
+if (!hasIsAdmin) {
+  db.exec("ALTER TABLE users ADD COLUMN isAdmin INTEGER DEFAULT 0");
+}
 module.exports = db;
