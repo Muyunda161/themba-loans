@@ -1,3 +1,5 @@
+const API_URL = "https://themba-loans-web.onrender.com";
+
 function fmt(n) {
   return "K " + Math.round(n).toLocaleString("en-US");
 }
@@ -83,7 +85,7 @@ if (contactForm) {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/contact", {
+      const response = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
@@ -119,7 +121,7 @@ if (applyForm) {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/apply", {
+      const response = await fetch(`${API_URL}/api/apply`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
@@ -183,7 +185,7 @@ if (loginFormEl) {
     const password = document.getElementById("lPass").value;
 
     try {
-      const response = await fetch("http://localhost:3000/api/login", {
+      const response = await fetch(`${API_URL}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
@@ -217,7 +219,7 @@ if (signupFormEl) {
     const password = document.getElementById("sPass").value;
 
     try {
-      const response = await fetch("http://localhost:3000/api/signup", {
+      const response = await fetch(`${API_URL}/api/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, password })
