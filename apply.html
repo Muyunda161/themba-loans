@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply — Themba Loans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Themba<span>.</span>Loans</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+      <li><a href="apply.html" class="nav-cta active">Apply now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">Loan application</span>
+    <h2 class="title" style="margin-top:14px;">Tell us what you need.</h2>
+    <p class="sub">This takes about three minutes. You'll get a decision by email — no obligation to accept.</p>
+
+    <form class="form-card" id="applyForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" required>
+        </div>
+        <div class="field">
+          <label for="nrc">NRC number</label>
+          <input type="text" id="nrc" placeholder="000000/00/0" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="aEmail">Email</label>
+          <input type="email" id="aEmail" required>
+        </div>
+        <div class="field">
+          <label for="aPhone">Phone</label>
+          <input type="tel" id="aPhone" placeholder="+260 ..." required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="loanType">Loan type</label>
+        <select id="loanType">
+          <option>Personal loan</option>
+          <option>Business loan</option>
+          <option>Salary advance</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="loanAmount">Amount requested (ZMW)</label>
+          <input type="number" id="loanAmount" min="500" step="100" value="10000" required>
+        </div>
+        <div class="field">
+          <label for="loanTerm">Repayment term (months)</label>
+          <input type="number" id="loanTerm" min="1" max="36" value="12" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="income">Monthly income (ZMW)</label>
+        <input type="number" id="income" min="0" step="100" required>
+        <div class="hint">Used only to confirm affordability — never shared beyond this application.</div>
+      </div>
+
+      <div class="field">
+        <label for="purpose">What's the loan for?</label>
+        <textarea id="purpose" rows="4" placeholder="E.g. school fees, restocking a shop, home repairs..."></textarea>
+      </div>
+
+      <div class="field" style="display:flex; align-items:flex-start; gap:10px;">
+        <input type="checkbox" id="terms" style="width:auto; margin-top:4px;" required>
+        <label for="terms" style="margin:0; font-weight:400;">I confirm the information above is accurate and agree to the [placeholder] terms &amp; credit check.</label>
+      </div>
+
+      <button type="submit" class="btn btn-gold">Submit application</button>
+      <div class="form-msg ok" id="applyMsg">Application received (demo only) — in production, this should POST to your backend / loan-origination system and trigger a credit check.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Themba<span>.</span>Loans</span>
+    <span class="foot-note">Placeholder content — swap in real branding, licensing details, and disclosures before launch.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

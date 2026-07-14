@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — Themba Loans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Themba<span>.</span>Loans</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+      <li><a href="apply.html" class="nav-cta">Apply now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2 class="title" style="margin-top:14px;">Questions before you apply?</h2>
+    <p class="sub">Send a message and our team will get back to you within one business day. [Placeholder response-time commitment.]</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:48px; align-items:start;">
+      <form class="form-card" id="contactForm" style="max-width:none;">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+260 ..." required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option>General enquiry</option>
+            <option>Loan application question</option>
+            <option>Existing loan support</option>
+            <option>Complaint</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <div class="form-msg ok" id="contactMsg">Thanks — this is a front-end demo, so nothing was actually sent yet. Wire this form up to your backend or an email service before launch.</div>
+      </form>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Visit us</h3>
+          <p>[Placeholder address] — Lusaka, Zambia</p>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Call us</h3>
+          <p>[Placeholder phone number]</p>
+        </div>
+        <div class="card">
+          <h3>Hours</h3>
+          <p>Mon – Fri, 08:00 – 17:00 · [Placeholder Saturday hours]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Themba<span>.</span>Loans</span>
+    <span class="foot-note">Placeholder content — swap in real branding, licensing details, and disclosures before launch.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

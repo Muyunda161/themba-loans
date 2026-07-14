@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Themba Loans — Straightforward Lending</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Themba<span>.</span>Loans</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+      <li><a href="apply.html" class="nav-cta">Apply now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Personal &amp; business loans</span>
+      <h1>Money when you need it, terms you understand.</h1>
+      <p class="lead">Themba Loans gives Lusaka's workers and small business owners fast approvals and repayment plans that make sense — no fine print gymnastics.</p>
+      <div class="hero-actions">
+        <a href="apply.html" class="btn btn-gold">Start application</a>
+        <a href="calculator.html" class="btn btn-ghost">Full calculator</a>
+      </div>
+    </div>
+
+    <div class="calc-card">
+      <h2>See your repayment before you apply</h2>
+
+      <div class="slider-row">
+        <label>Loan amount <output id="amtOut">K 10,000</output></label>
+        <input type="range" id="amt" min="1000" max="100000" step="500" value="10000">
+      </div>
+
+      <div class="slider-row">
+        <label>Term <output id="termOut">12 months</output></label>
+        <input type="range" id="term" min="3" max="36" step="1" value="12">
+      </div>
+
+      <div class="slider-row">
+        <label>Interest rate (annual) <output id="rateOut">18%</output></label>
+        <input type="range" id="rate" min="8" max="32" step="1" value="18">
+      </div>
+
+      <div class="calc-result">
+        <div class="amount-label">Estimated monthly payment</div>
+        <div class="amount" id="monthlyOut">K 916</div>
+        <div class="calc-sub">
+          <span>Total repaid: <span id="totalOut">K 10,996</span></span>
+          <span>Interest: <span id="interestOut">K 996</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">Why people borrow through Themba</h2>
+    <p class="sub">Three things we've built the whole business around, instead of burying them in a brochure.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Same-day decisions</h3>
+        <p>Apply in the morning, get an answer before the day is out for most loan sizes.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Rates you can check yourself</h3>
+        <p>Every quote comes with the maths behind it. Run your own numbers on the calculator any time.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>No penalty for paying early</h3>
+        <p>Settle a loan ahead of schedule and we recalculate the interest down — never a fee for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt-bg">
+  <div class="wrap">
+    <h2 class="title">Built for how people actually borrow</h2>
+    <p class="sub">From a school fees top-up to stock for a shop, we size the product to the reason.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Personal loans</h3>
+        <p>K1,000 – K50,000 for immediate needs: medical bills, school fees, home repairs.</p>
+      </div>
+      <div class="card">
+        <h3>Business loans</h3>
+        <p>K5,000 – K100,000 for stock, equipment, or working capital, with terms up to 36 months.</p>
+      </div>
+      <div class="card">
+        <h3>Salary advance</h3>
+        <p>A short bridge against your next payslip, approved in hours for existing customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap" style="text-align:center;">
+    <h2 class="title" style="margin-bottom:24px;">Ready to see what you qualify for?</h2>
+    <a href="apply.html" class="btn btn-primary">Start your application</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Themba<span>.</span>Loans</span>
+    <span class="foot-note">Placeholder content — swap in real branding, licensing details, and disclosures before launch.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

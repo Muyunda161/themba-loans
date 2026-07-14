@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Themba Loans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Themba<span>.</span>Loans</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log out</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="dash-header">
+      <h1>Hi, Demo Customer</h1>
+      <a href="apply.html" class="btn btn-gold">New application</a>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="label">Active loans</div>
+        <div class="value">1</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Next payment due</div>
+        <div class="value">K 1,240</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Due date</div>
+        <div class="value" style="font-size:1.3rem;">14 Aug 2026</div>
+      </div>
+    </div>
+
+    <h2 class="title" style="font-size:1.4rem; margin-bottom:18px;">Your loans</h2>
+    <div class="loan-list">
+      <div class="loan-row">
+        <div><strong>Personal loan</strong> — K 15,000 · 12 months</div>
+        <span class="status active">Active</span>
+      </div>
+      <div class="loan-row">
+        <div><strong>Salary advance</strong> — K 3,000 · 1 month</div>
+        <span class="status paid">Paid off</span>
+      </div>
+      <div class="loan-row">
+        <div><strong>Business loan</strong> — K 40,000 · 24 months</div>
+        <span class="status pending">Pending review</span>
+      </div>
+    </div>
+
+    <div class="demo-note" style="margin-top:32px; max-width:640px;">
+      Sample data shown for demonstration. Connect this page to a real backend/API to show each customer's actual loan status, balances, and payment history.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Themba<span>.</span>Loans</span>
+    <span class="foot-note">Placeholder content — swap in real branding, licensing details, and disclosures before launch.</span>
+  </div>
+</footer>
+
+</body>
+</html>s
