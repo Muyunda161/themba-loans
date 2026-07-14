@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = "themba-dev-secret-change-this-later";
+const JWT_SECRET = process.env.JWT_SECRET || "themba-dev-secret-change-this-later";
 
 app.use(cors());
 app.use(express.json());
